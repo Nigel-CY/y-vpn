@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Y-VPN one-code screen. Large text and focusable buttons so it works with a TV remote. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:id="@+id/root_linear_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:text="@string/app"
+            android:textSize="34sp"
+            android:textStyle="bold" />
+
+        <!-- Shown until a code has been entered -->
+        <LinearLayout
+            android:id="@+id/aavpn_setup_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:maxWidth="480dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:gravity="center"
+                android:text="@string/aavpn_enter_code"
+                android:textSize="20sp" />
+
+            <EditText
+                android:id="@+id/aavpn_code"
+                android:layout_width="280dp"
+                android:layout_height="wrap_content"
+                android:autofillHints=""
+                android:gravity="center"
+                android:hint="@string/aavpn_code_hint"
+                android:imeOptions="actionGo"
+                android:inputType="textNoSuggestions|textVisiblePassword"
+                android:maxLength="40"
+                android:singleLine="true"
+                android:textSize="28sp" />
+
+            <Button
+                android:id="@+id/aavpn_setup_button"
+                android:layout_width="280dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/aavpn_set_up"
+                android:textSize="20sp" />
+
+            <ProgressBar
+                android:id="@+id/aavpn_progress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Shown once the profile is installed -->
+        <LinearLayout
+            android:id="@+id/aavpn_profile_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/aavpn_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:textSize="24sp" />
+
+            <Button
+                android:id="@+id/aavpn_toggle"
+                android:layout_width="280dp"
+                android:layout_height="wrap_content"
+                android:text="@string/aavpn_connect"
+                android:textSize="22sp" />
+
+            <Button
+                android:id="@+id/aavpn_new_code"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="280dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="@string/aavpn_enter_new_code" />
+
+            <Button
+                android:id="@+id/aavpn_advanced"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="280dp"
+                android:layout_height="wrap_content"
+                android:text="@string/aavpn_advanced" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/aavpn_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:textSize="18sp" />
+    </LinearLayout>
+</ScrollView>

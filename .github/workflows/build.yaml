@@ -1,0 +1,55 @@
+# Y-VPN build: one signed APK (phones + Android TV, all CPU types).
+name: Build Y-VPN
+permissions:
+  contents: read
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Release APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the code
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          java-version: 25
+          cache: 'gradle'
+          distribution: 'temurin'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+      - name: Signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.AAVPN_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.AAVPN_KEYSTORE_PASSWORD }}
+        run: |
+          mkdir -p ~/.gradle
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/aavpn.jks"
+            {
+              echo "keystoreFile=$RUNNER_TEMP/aavpn.jks"
+              echo "keystorePassword=$KEYSTORE_PASSWORD"
+              echo "keystoreAlias=aavpn"
+              echo "keystoreAliasPassword=$KEYSTORE_PASSWORD"
+              echo "org.gradle.jvmargs=-Xmx3072M"
+            } > ~/.gradle/gradle.properties
+          else
+            echo "No signing key secret: using debug signing (test builds only)"
+            echo -e "icsopenvpnDebugSign=true\norg.gradle.jvmargs=-Xmx3072M" > ~/.gradle/gradle.properties
+          fi
+      - name: Build the app
+        run: ./gradlew assembleUiOvpn23Release
+      - name: Rename APK
+        run: |
+          apk=$(ls main/build/outputs/apk/uiOvpn23/release/*universal*.apk 2>/dev/null || ls main/build/outputs/apk/uiOvpn23/release/*.apk | head -1)
+          mkdir -p out && cp "$apk" out/aavpn.apk && ls -l out
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: aavpn-apk
+          path: out/aavpn.apk

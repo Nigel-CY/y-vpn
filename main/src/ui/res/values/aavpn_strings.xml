@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aavpn_enter_code">Type the code you were given by support</string>
+    <string name="aavpn_code_hint">Code</string>
+    <string name="aavpn_set_up">Set up VPN</string>
+    <string name="aavpn_downloading">Getting your VPN settings…</string>
+    <string name="aavpn_bad_code">That doesn\'t look like a code. Check it and try again.</string>
+    <string name="aavpn_code_not_found">That code didn\'t work. It may be mistyped or expired. Ask support for a new code.</string>
+    <string name="aavpn_bad_profile">The settings for that code could not be read. Ask support for a new code.</string>
+    <string name="aavpn_network_error">Could not reach the VPN server. Check this device is online and try again.</string>
+    <string name="aavpn_new_code_hint">Type your new code. This replaces the current VPN settings.</string>
+    <string name="aavpn_state_connected">Connected</string>
+    <string name="aavpn_state_off">Not connected</string>
+    <string name="aavpn_state_connecting">Connecting…</string>
+    <string name="aavpn_state_refused">Connection refused. Ask support for help.</string>
+    <string name="aavpn_connect">Connect</string>
+    <string name="aavpn_disconnect">Disconnect</string>
+    <string name="aavpn_enter_new_code">Enter a new code</string>
+    <string name="aavpn_advanced">Advanced settings and log</string>
+</resources>
