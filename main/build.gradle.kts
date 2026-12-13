@@ -38,8 +38,8 @@ android {
         minSdk = 23
         targetSdk = 37
         //targetSdkPreview = "UpsideDownCake"
-        versionCode = 1
-        versionName = "1.0.0-aavpn (ics-openvpn 0.7.69)"
+        versionCode = 2
+        versionName = "1.0.1 (ics-openvpn 0.7.69)"
         externalNativeBuild {
             cmake {
                 //arguments+= "-DCMAKE_VERBOSE_MAKEFILE=1"
