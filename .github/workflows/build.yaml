@@ -1,7 +1,7 @@
 # Y-VPN build: one signed APK (phones + Android TV, all CPU types).
 name: Build Y-VPN
 permissions:
-  contents: read
+  contents: write
 on:
   push:
   workflow_dispatch:
@@ -49,7 +49,7 @@ jobs:
           apk=$(ls main/build/outputs/apk/uiOvpn23/release/*universal*.apk 2>/dev/null || ls main/build/outputs/apk/uiOvpn23/release/*.apk | head -1)
           mkdir -p out && cp "$apk" out/y-vpn.apk && ls -l out
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: y-vpn-apk
           path: out/y-vpn.apk
