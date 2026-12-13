@@ -47,9 +47,17 @@ jobs:
       - name: Rename APK
         run: |
           apk=$(ls main/build/outputs/apk/uiOvpn23/release/*universal*.apk 2>/dev/null || ls main/build/outputs/apk/uiOvpn23/release/*.apk | head -1)
-          mkdir -p out && cp "$apk" out/aavpn.apk && ls -l out
+          mkdir -p out && cp "$apk" out/y-vpn.apk && ls -l out
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: aavpn-apk
-          path: out/aavpn.apk
+          name: y-vpn-apk
+          path: out/y-vpn.apk
+      - name: Publish as the latest release (stable download link)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest out/y-vpn.apk --title "Y-VPN (latest build)" \
+            --notes "Built from ${GITHUB_SHA::7}. Download: https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/y-vpn.apk"
