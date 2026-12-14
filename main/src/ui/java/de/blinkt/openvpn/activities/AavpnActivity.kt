@@ -13,6 +13,8 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.os.IBinder
 import android.view.KeyEvent
@@ -57,6 +59,7 @@ class AavpnActivity : BaseActivity(), VpnStatus.StateListener {
     private lateinit var progress: ProgressBar
     private lateinit var message: TextView
     private lateinit var statusText: TextView
+    private lateinit var statusLight: View
     private lateinit var toggleButton: Button
 
     private val connection = object : ServiceConnection {
@@ -80,6 +83,7 @@ class AavpnActivity : BaseActivity(), VpnStatus.StateListener {
         progress = findViewById(R.id.aavpn_progress)
         message = findViewById(R.id.aavpn_message)
         statusText = findViewById(R.id.aavpn_status)
+        statusLight = findViewById(R.id.aavpn_status_light)
         toggleButton = findViewById(R.id.aavpn_toggle)
 
         setupButton.setOnClickListener { startSetup() }
@@ -255,6 +259,18 @@ class AavpnActivity : BaseActivity(), VpnStatus.StateListener {
             else -> getString(R.string.aavpn_state_connecting)
         }
         statusText.text = text
+        val colour = when (level) {
+            ConnectionStatus.LEVEL_CONNECTED -> Color.rgb(0x2E, 0xB8, 0x4B)      // green
+            ConnectionStatus.LEVEL_NOTCONNECTED,
+            ConnectionStatus.LEVEL_AUTH_FAILED -> Color.rgb(0xD9, 0x30, 0x25)    // red
+            else -> Color.rgb(0xF2, 0xA9, 0x00)                                  // amber
+        }
+        statusLight.background = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(colour)
+            setStroke(6, Color.WHITE)
+        }
+        statusText.setTextColor(colour)
         toggleButton.setText(if (isActive()) R.string.aavpn_disconnect else R.string.aavpn_connect)
     }
 

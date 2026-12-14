@@ -76,12 +76,21 @@
             android:orientation="vertical"
             android:visibility="gone">
 
+            <!-- Big coloured status light: green = connected, amber = connecting, red = off -->
+            <View
+                android:id="@+id/aavpn_status_light"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_marginBottom="16dp"
+                android:importantForAccessibility="no" />
+
             <TextView
                 android:id="@+id/aavpn_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="24dp"
-                android:textSize="24sp" />
+                android:textSize="30sp"
+                android:textStyle="bold" />
 
             <Button
                 android:id="@+id/aavpn_toggle"
