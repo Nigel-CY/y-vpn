@@ -18,9 +18,7 @@ dependencyResolutionManagement {
         maven(url = "https://jitpack.io")
     }
 }
-plugins {
-    id("io.github.ben-manes.versions.settings") version "0.61.0"
-}
+// Y-VPN: dependency-update report plugin removed (dev-only; its POM broke CI builds 2026-12-14)
 
 include(":main")
 include(":tlsexternalcertprovider")
