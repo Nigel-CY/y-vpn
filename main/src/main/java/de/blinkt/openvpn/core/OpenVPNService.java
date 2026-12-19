@@ -241,6 +241,9 @@ public class OpenVPNService extends VpnService implements StateListener, Callbac
         final OpenVPNManagement management = mManagement;
         mCommandHandler.post(() -> management.stopVPN(false));
 
+        /* Y-VPN: another VPN app took over (or the user revoked us): don't fight it */
+        keepVPNAlive.unscheduleKeepVPNAliveJobService(this);
+        ProfileManager.setConnectedVpnProfileDisconnected(this);
         endVpnService();
     }
 

@@ -24,6 +24,9 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.appcompat.widget.SwitchCompat
+import de.blinkt.openvpn.BuildConfig
+import de.blinkt.openvpn.core.keepVPNAlive
 import de.blinkt.openvpn.LaunchVPN
 import de.blinkt.openvpn.R
 import de.blinkt.openvpn.VpnProfile
@@ -99,6 +102,18 @@ class AavpnActivity : BaseActivity(), VpnStatus.StateListener {
         findViewById<Button>(R.id.aavpn_advanced).setOnClickListener {
             startActivity(Intent(this, MainActivity::class.java))
         }
+
+        // Auto-connect: reconnect after a reboot and keep the VPN up. Off = only connect when asked.
+        val prefs = Preferences.getDefaultSharedPreferences(this)
+        val autoSwitch = findViewById<SwitchCompat>(R.id.aavpn_autoconnect)
+        autoSwitch.isChecked = prefs.getBoolean("restartvpnonboot", true)
+        autoSwitch.setOnCheckedChangeListener { _, on ->
+            prefs.edit().putBoolean("restartvpnonboot", on).apply()
+            if (!on) keepVPNAlive.unscheduleKeepVPNAliveJobService(this)
+        }
+
+        findViewById<TextView>(R.id.aavpn_version).text =
+            getString(R.string.aavpn_version, BuildConfig.VERSION_NAME.substringBefore(" ("))
 
         if (ourProfile() == null) showSetup(null) else showProfile()
     }
@@ -207,7 +222,8 @@ class AavpnActivity : BaseActivity(), VpnStatus.StateListener {
             // Default profile: used by the quick tile and to reconnect after a reboot.
             Preferences.getDefaultSharedPreferences(this).edit()
                 .putString("alwaysOnVpn", profile.uuidString)
-                .putBoolean("restartvpnonboot", true)
+                .putBoolean("restartvpnonboot",
+                    Preferences.getDefaultSharedPreferences(this).getBoolean("restartvpnonboot", true))
                 .apply()
             return profile
         } finally {
@@ -238,11 +254,16 @@ class AavpnActivity : BaseActivity(), VpnStatus.StateListener {
 
     private fun toggle() {
         if (isActive()) {
+            // A manual disconnect stays disconnected until Connect is pressed (or the device
+            // restarts with auto-connect on), so another VPN app can be used meanwhile.
+            ProfileManager.setConnectedVpnProfileDisconnected(this)
+            keepVPNAlive.unscheduleKeepVPNAliveJobService(this)
             try {
                 service?.stopVPN(false)
             } catch (e: Exception) {
                 VpnStatus.logException(e)
             }
+            keepVPNAlive.unscheduleKeepVPNAliveJobService(this)
         } else {
             ourProfile()?.let { connect(it) } ?: showSetup(null)
         }

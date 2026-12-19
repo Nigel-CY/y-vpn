@@ -17,4 +17,6 @@
     <string name="aavpn_disconnect">Disconnect</string>
     <string name="aavpn_enter_new_code">Enter a new code</string>
     <string name="aavpn_advanced">Advanced settings and log</string>
+    <string name="aavpn_autoconnect">Connect automatically when this device starts</string>
+    <string name="aavpn_version">Version %1$s</string>
 </resources>
